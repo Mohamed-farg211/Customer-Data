@@ -1,0 +1,123 @@
+.print-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm;
+  box-sizing: border-box;
+}
+
+.invoice {
+  position: relative;
+  border: 2px solid #000;
+  height: calc(297mm / 6 - 6mm);
+  margin-bottom: 4mm;
+  padding: 6px;
+  box-sizing: border-box;
+  font-family: Arial;
+  direction: rtl;       /* مهم جدًا للنص العربي */
+  unicode-bidi: embed;  /* يحل مشاكل الكتابة العكسية */
+}
+
+.invoice-header {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+      display: flex;
+    flex-direction: row-reverse;
+}
+
+.invoice-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+
+.left {
+  width: 15%;
+}
+
+.box {
+  border: 2px solid #000;
+  height: 35px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px;
+  font-weight: bold;
+}
+
+.box .value {
+  min-width: 60px;
+  text-align: center;
+}
+/* القيم اللي داخلها العميل */
+.value-text {
+  font-size: 14px;        /* واضح ومريح للطباعة */
+  font-weight: 500;       /* أوضح من العادي بدون ما يبقى تقيل */
+  color: #111;            /* أسود نضيف */     
+  letter-spacing: 0.3px; /* تنسيق بسيط */
+}
+
+
+.right {
+  width: 90%;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.right span {
+  font-weight: bold;
+  font-size: medium;
+}
+
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-size: 32px;
+  font-weight: bold;
+  color: rgba(0, 0, 0, 0.12);
+  letter-spacing: 2px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+@media print {
+  .invoice .box {
+    border: 1px solid #000;  /* تأكيد الطباعة للحواف */
+}
+
+}
+body {
+  direction: rtl;
+  text-align: right;
+}
+
+.invoice {
+  direction: rtl;
+  text-align: right;
+}
+
+.invoice-body,
+.invoice .right,
+.invoice .left {
+  direction: rtl;
+  text-align: right;
+}
+
+/* النصوص اللي العميل بيدخلها */
+.value-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.notes-box {
+  margin-top: 10px;
+  padding: 8px;
+  border-top: 1px solid #ccc;
+  font-size: 14px;
+  min-height: 20px;
+}
